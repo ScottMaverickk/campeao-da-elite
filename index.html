@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campeão da Elite</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #000;
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 4rem;
+      color: #e10600;
+      letter-spacing: 4px;
+      text-shadow: 0 0 30px rgba(225,6,0,0.8);
+      animation: pulse 2s infinite;
+    }
+    header p { color: #ccc; margin-top: 15px; }
+
+    .links {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 260px;
+    }
+    .btn {
+      padding: 15px;
+      background: linear-gradient(135deg, #e10600, #900000);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(225,6,0,0.6);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 35px rgba(225,6,0,1);
+    }
+    section {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #e10600;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: rgba(15,15,15,0.9);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.8);
+    }
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      font-size: 3rem;
+    }
+    .icons span {
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .ranking li {
+      margin: 12px 0;
+      font-size: 1.1rem;
+    }
+    .img-setup {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid #222;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid #222;
+    }
+    @keyframes pulse {
+      0% { text-shadow: 0 0 15px rgba(225,6,0,0.5); }
+      50% { text-shadow: 0 0 40px rgba(225,6,0,1); }
+      100% { text-shadow: 0 0 15px rgba(225,6,0,0.5); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <h1>CAMPEÃO DA ELITE</h1>
+  <p>FiveM • BOPE • PvP • Domínio Total</p>
+
+  <div class="links">
+    <a href="https://instagram.com" target="_blank" class="btn">📸 Instagram</a>
+    <a href="#setup" class="btn">🖥️ Setup Operacional</a>
+    <a href="#ranking" class="btn">🏆 Conquistas</a>
+  </div>
+</header>
+
+<section>
+  <h2>🎮 Operador de Elite</h2>
+  <div class="card">
+    <p style="text-align:center">
+      Atuação focada em <strong>FiveM RP</strong>, operações <strong>BOPE</strong> e alto desempenho em <strong>PvP</strong>.
+      Disciplina, tática e precisão em qualquer cenário.
+    </p>
+    <div class="icons">
+      <span>🎮</span><span>🚓</span><span>💀</span><span>⚡</span>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <h2>🖥️ Setup Operacional</h2>
+  <div class="card">
+    <img src="setup_gamer.jpg" alt="Setup Gamer" class="img-setup">
+    <ul>
+      <li>💻 Processador: Alto desempenho para FiveM</li>
+      <li>🎮 Placa de Vídeo: FPS estável em PvP</li>
+      <li>🧠 RAM: Otimizada para RP intenso</li>
+      <li>🖥️ Monitor: Alta taxa de atualização</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ranking">
+  <h2>🏆 Ranking & Conquistas</h2>
+  <div class="card">
+    <ul class="ranking">
+      <li>🥇 Campeão da Elite PvP FiveM</li>
+      <li>🚓 Operador Destaque BOPE RP</li>
+      <li>💀 Alta taxa de sobrevivência em operações</li>
+      <li>🔥 MVP em confrontos urbanos</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 • Campeão da Elite</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function createParticles() {
+    particles = Array.from({length: 80}, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2 + 1,
+      dx: Math.random() * 0.6,
+      dy: Math.random() * 0.6
+    }));
+  }
+  createParticles();
+
+  function animate() {
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(225,6,0,0.8)';
+    particles.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      if (p.x > w || p.y > h) { p.x = 0; p.y = 0; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
